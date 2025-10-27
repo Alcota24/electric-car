@@ -1,0 +1,221 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: system-ui, -apple-system, Segoe UI, roboto, Arial, sans-serif;
+    color: darkcyan;
+    background: #fff;
+}
+
+.container {
+    display: grid;
+    grid-template-areas:
+        "navbar"
+        "orden"
+        "productos"
+        "paginas"
+        "footer";
+    grid-template-columns: 1fr;
+    min-height: 100vh;
+}
+
+.navbar {
+    grid-area: navbar;
+    display: flex;
+    align-items: center;
+    background: rgba(106, 118, 118, 0.704);
+    padding: 20px 0 20px 0;
+}
+
+.logo {
+    display: flex;
+    padding: 0 0 0 10px;
+    justify-content: center;
+    margin-top: 10px;
+}
+
+.titulo {
+    display: flex;
+    justify-content: center;
+    padding: 5px;
+    font-weight: 400;
+    margin-left: -6;
+    margin-right: 50px;
+}
+.btn-hamburguesa {
+    border: none;
+    background: rgba(106, 118, 118, 0);
+    color: darkcyan;
+    display: flex;
+    justify-content: flex-start; 
+    /* margin-left: 40px; */
+    margin-top: 10px;
+}
+
+.nav-links {
+    list-style: none;
+    gap: 10px;
+}
+.nav-links a {
+    color: antiquewhite;
+    text-decoration: none;
+}
+.nav-links a:hover {
+    color: rgb(8, 241, 8);
+}
+
+.orden {
+    grid-area: orden;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    background: rgba(173, 183, 229, 0.873);
+    padding: 15px 0 15px 0;
+    gap: 5px;
+}
+
+.filtros {
+
+    background: #e5e7eb;
+    width: 300px;
+    border-radius: 5px;
+    padding: 12px;
+    align-items: center;
+    display: flex;
+    justify-content: space-between;
+    color: black;
+}
+
+.productos {
+    grid-area: productos;
+    display: grid;
+    gap: 10px;
+    margin: 15px 10px 0 10px;
+
+}
+
+.tarjeta {
+    width: auto;
+    height: 400px;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border: solid 1px #52535656;
+    border-radius: 10px;
+    box-shadow: #b9b9b9;
+}
+
+.tarjeta img {
+    width: 250px;
+    height: 280px;
+    object-fit: cover;
+    margin: 0 0 15px 0;
+    /* border: solid 1px black; */
+}
+
+.detalle {
+    padding: 0 0 5px 0;
+}
+
+.btn-info {
+    background: rgb(15, 36, 143);
+    color: antiquewhite;
+    border-radius: 5px;
+    width: 90px;
+    height: 40px;
+    border: none;
+}
+
+.paginas {
+    display: flex;
+    justify-content: center;
+    padding: 15px;
+    grid-area: paginas;
+}
+.paginacion {
+    border: solid 1px #b9b9b9;
+    border-radius: 5px;
+    width: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: darkcyan;
+}
+.footer {
+    grid-area: footer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: rgba(173, 183, 229, 0.873);
+    padding: 15px;
+}
+
+.iconos {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    column-gap: 10px;
+}
+
+@media (max-width: 576px) {
+    .productos {
+        grid-template-columns: 1fr;
+    }
+    .productos .tarjeta {
+        display: none;
+    }
+    .productos .tarjeta:first-child {
+        display: flex;
+    }
+    .nav-links {
+        display:none;
+    }
+}
+
+@media (min-width: 992px) {
+    .container {
+        grid-template-areas: 
+            "navbar orden"
+            "navbar productos"
+            "footer paginas";
+        grid-template-columns: auto 1fr;
+        grid-template-rows: auto 1fr auto ;
+    }
+    .productos{
+        grid-template-columns: 1fr 1fr 1fr 1fr;
+        grid-template-rows: 1fr 1fr ;
+        column-gap: 15px;
+    }
+    .navbar {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+    .filtros{
+        width: 900px;
+    }
+    .btn-hamburguesa {
+        display: none;
+    }
+    .titulo {
+        font-size: 20px;
+        display: flex;
+        align-content: flex-start;
+    }
+    .logo {
+        display: flex;
+        align-content: flex-end;
+    }
+    .paginas {
+        display: flex;
+        align-items: center;
+        /* grid-area: paginas; */
+    }
+    .nav-links {
+        padding-top: 20px;
+    }
+}
