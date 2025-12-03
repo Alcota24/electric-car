@@ -107,6 +107,15 @@ body {
     border: solid 1px #52535656;
     border-radius: 10px;
     box-shadow: #b9b9b9;
+    transition: all 3s;
+}
+
+.tarjeta:hover {
+    width: 350px;
+    height: 400px;
+    background-color: rgb(221, 221, 62);
+    box-shadow: 0 8px 16px rgba(25, 24, 24, 0.856);
+
 }
 
 .tarjeta img {
@@ -122,12 +131,18 @@ body {
 }
 
 .btn-info {
-    background: rgb(15, 36, 143);
+    background-color: rgb(15, 36, 143);
     color: antiquewhite;
     border-radius: 5px;
     width: 90px;
     height: 40px;
     border: none;
+    transition: background-color 1s ease-out;
+}
+
+.btn-info:hover {
+    background-color: rgb(166, 184, 235);
+
 }
 
 .paginas {
@@ -144,6 +159,11 @@ body {
     justify-content: center;
     align-items: center;
     color: darkcyan;
+    transition: background-color 0.5s ease-out;
+}
+
+.paginacion:hover{
+    background-color: rgb(128, 184, 231);
 }
 .footer {
     grid-area: footer;
